@@ -1,4 +1,4 @@
-// ============================================================
+﻿// ============================================================
 // server.js —— HelloWorld 网站服务器（零依赖，仅用 Node 内置模块）
 // 运行：npm start  （或直接 node server.js）
 // ============================================================
@@ -15,6 +15,17 @@ const HOST = '0.0.0.0';
 
 // 读取 HTML 模板（每次请求时读取，方便改完刷新即生效）
 const htmlPath = path.join(__dirname, 'index.html');
+
+// 最初的 HelloWorld 页面（第一版），保留在 /hello 供回看
+const legacyPath = path.join(__dirname, 'hello.html');
+
+function renderLegacy() {
+  const serverTime = formatTime(new Date());
+  let html = fs.readFileSync(legacyPath, 'utf8');
+  html = html.replaceAll('{{MY_NAME}}', MY_NAME);
+  html = html.replaceAll('{{SERVER_TIME}}', serverTime);
+  return html;
+}
 
 // 生成带服务器时间的页面 HTML
 function renderPage() {
@@ -52,6 +63,19 @@ const server = http.createServer((req, res) => {
   if (url === '/' || url === '/index.html') {
     try {
       const html = renderPage();
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end(html);
+    } catch (err) {
+      res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('服务器内部错误：' + err.message);
+    }
+    return;
+  }
+
+  // 最初的 HelloWorld 页面：/hello 或 /hello.html
+  if (url === '/hello' || url === '/hello.html') {
+    try {
+      const html = renderLegacy();
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
       res.end(html);
     } catch (err) {

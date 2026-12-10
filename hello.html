@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
@@ -62,37 +62,29 @@
 </head>
 <body>
   <div class="card">
-    <h1>Hello World！我是【你的名字】，我的第一个AI开发的网站</h1>
+    <!-- 占位符会被 server.js 替换为真实内容 -->
+    <h1>Hello World！我是{{MY_NAME}}，我的第一个AI开发的网站</h1>
 
     <div class="time-box">
       <div class="label">🕐 当前服务器时间</div>
-      <div class="value" id="serverTime">--</div>
+      <div class="value" id="serverTime">{{SERVER_TIME}}</div>
     </div>
 
     <div class="footer">由 Node.js 提供支持 · 时间每 5 秒自动刷新</div>
   </div>
 
   <script>
-    // 原版由 server.js 把 {{MY_NAME}} / {{SERVER_TIME}} 替换成真实内容；
-    // 这里是纯静态页面，改由浏览器在两处占位符上还原同样的显示效果。
-    const MY_NAME = '【你的名字】';
-
-    function formatTime(date) {
-      const pad = (n) => String(n).padStart(2, '0');
-      return (
-        `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ` +
-        `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`
-      );
+    // 每 5 秒请求一次 /api/time 接口，刷新页面上显示的服务器时间
+    async function refreshTime() {
+      try {
+        const res = await fetch('/api/time');
+        const data = await res.json();
+        document.getElementById('serverTime').textContent = data.serverTime;
+      } catch (e) {
+        // 接口暂时不可用时保留原显示，不报错
+      }
     }
-
-    function render() {
-      document.querySelector('h1').textContent =
-        `Hello World！我是${MY_NAME}，我的第一个AI开发的网站`;
-      document.getElementById('serverTime').textContent = formatTime(new Date());
-    }
-
-    render();
-    setInterval(render, 5000);
+    setInterval(refreshTime, 5000);
   </script>
 </body>
 </html>
