@@ -61,10 +61,11 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // 页面：返回渲染好的 HTML
-  if (url === '/' || url === '/index.html') {
+  // 首页（/）：最初的 HelloWorld 页面
+  // /hello、/hello.html 作为它的别名保留
+  if (url === '/' || url === '/hello' || url === '/hello.html') {
     try {
-      const html = renderPage();
+      const html = renderLegacy();
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
       res.end(html);
     } catch (err) {
@@ -74,10 +75,10 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // 最初的 HelloWorld 页面：/hello 或 /hello.html
-  if (url === '/hello' || url === '/hello.html') {
+  // 问候助手落地页：/assistant（/app、/index.html 为别名）
+  if (url === '/assistant' || url === '/app' || url === '/index.html') {
     try {
-      const html = renderLegacy();
+      const html = renderPage();
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
       res.end(html);
     } catch (err) {

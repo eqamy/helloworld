@@ -58,6 +58,27 @@
       font-size: 13px;
       opacity: 0.75;
     }
+    .enter-btn {
+      display: inline-block;
+      margin-top: 26px;
+      padding: 15px 36px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #4c2f9e;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .enter-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.34);
+    }
+    @media (max-width: 480px) {
+      .enter-btn { display: block; padding: 14px 20px; }
+    }
   </style>
 </head>
 <body>
@@ -70,8 +91,9 @@
       <div class="value" id="serverTime">{{SERVER_TIME}}</div>
     </div>
 
+    <a class="enter-btn" href="/assistant">进入 HelloWorld 问候助手 →</a>
+
     <div class="footer">由 Node.js 提供支持 · 时间每 5 秒自动刷新</div>
-    <div class="footer"><a href="/" style="color:#fff;text-decoration:underline;opacity:.9">← 返回 HelloWorld 问候助手</a></div>
   </div>
 
   <script>
