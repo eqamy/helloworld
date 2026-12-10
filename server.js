@@ -39,12 +39,14 @@ function renderPage() {
   return html;
 }
 
-// 格式化服务器时间为本地可读字符串
+// 格式化时间为北京时间（UTC+8），不随服务器时区变化
 function formatTime(date) {
   const pad = (n) => String(n).padStart(2, '0');
+  // 先把时间平移到 UTC+8，再用 getUTC* 取值，避免服务器是 UTC 时差 8 小时
+  const bj = new Date(date.getTime() + 8 * 60 * 60 * 1000);
   return (
-    `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ` +
-    `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`
+    `${bj.getUTCFullYear()}-${pad(bj.getUTCMonth() + 1)}-${pad(bj.getUTCDate())} ` +
+    `${pad(bj.getUTCHours())}:${pad(bj.getUTCMinutes())}:${pad(bj.getUTCSeconds())}`
   );
 }
 
