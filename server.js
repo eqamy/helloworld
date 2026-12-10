@@ -8,7 +8,7 @@ const fs = require('fs');
 const path = require('path');
 
 // 在这里改成你自己的名字即可
-const MY_NAME = '【你的名字】';
+const MY_NAME = 'eqamy';
 
 const PORT = process.env.PORT || 3000;
 const HOST = '0.0.0.0';
